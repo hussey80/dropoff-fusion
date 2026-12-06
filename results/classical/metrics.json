@@ -1,0 +1,336 @@
+{
+  "tag": "classical",
+  "encoders": {
+    "backend": "classical",
+    "image_encoder": "HOG(9x16x16)+HSV-hist",
+    "text_encoder": "HashingVectorizer(1-2gram,4096)",
+    "image_dim": 3324,
+    "text_dim": 4096,
+    "n": 1500,
+    "device": "cpu",
+    "seconds": 17.9,
+    "data": "data"
+  },
+  "n": 1500,
+  "classes": [
+    "doc_upload_confusion",
+    "fee_shown_late",
+    "form_validation_error",
+    "ineligible_rejection",
+    "otp_failure",
+    "privacy_consent_concern",
+    "rate_too_high",
+    "session_timeout",
+    "slow_page"
+  ],
+  "splits": 5,
+  "summary": {
+    "majority": {
+      "accuracy": {
+        "mean": 0.11466666666666665,
+        "std": 0.001777777777777778
+      },
+      "macro_f1": {
+        "mean": 0.02285967242142541,
+        "std": 0.0003187250996015939
+      }
+    },
+    "image_only": {
+      "accuracy": {
+        "mean": 0.7528888888888889,
+        "std": 0.021147337339325008
+      },
+      "macro_f1": {
+        "mean": 0.7496826548155753,
+        "std": 0.019894492251710097
+      }
+    },
+    "text_only": {
+      "accuracy": {
+        "mean": 0.8595555555555554,
+        "std": 0.015032475133589102
+      },
+      "macro_f1": {
+        "mean": 0.8584822385282823,
+        "std": 0.015989029268497087
+      }
+    },
+    "early_fusion": {
+      "accuracy": {
+        "mean": 0.8915555555555554,
+        "std": 0.016534289100211826
+      },
+      "macro_f1": {
+        "mean": 0.8908417595784617,
+        "std": 0.01620701036104111
+      }
+    },
+    "late_fusion": {
+      "accuracy": {
+        "mean": 0.9164444444444445,
+        "std": 0.009898247756142287
+      },
+      "macro_f1": {
+        "mean": 0.9163156231409012,
+        "std": 0.009797211117679039
+      }
+    },
+    "mlp_fusion": {
+      "accuracy": {
+        "mean": 0.8764444444444444,
+        "std": 0.027019882939681193
+      },
+      "macro_f1": {
+        "mean": 0.8748225771222188,
+        "std": 0.026959916091824885
+      }
+    }
+  },
+  "per_class_f1": {
+    "majority": {
+      "doc_upload_confusion": 0.0,
+      "fee_shown_late": 0.1657370517928287,
+      "form_validation_error": 0.0,
+      "ineligible_rejection": 0.04,
+      "otp_failure": 0.0,
+      "privacy_consent_concern": 0.0,
+      "rate_too_high": 0.0,
+      "session_timeout": 0.0,
+      "slow_page": 0.0
+    },
+    "image_only": {
+      "doc_upload_confusion": 0.8311342441986553,
+      "fee_shown_late": 0.7957359098228662,
+      "form_validation_error": 0.7338944630248978,
+      "ineligible_rejection": 0.7499731129910158,
+      "otp_failure": 0.7609245954564098,
+      "privacy_consent_concern": 0.753531279178338,
+      "rate_too_high": 0.6822767295597484,
+      "session_timeout": 0.743833162570986,
+      "slow_page": 0.6958403965372606
+    },
+    "text_only": {
+      "doc_upload_confusion": 0.8743243869651879,
+      "fee_shown_late": 0.8933533447684392,
+      "form_validation_error": 0.9024873949579832,
+      "ineligible_rejection": 0.8324194926651771,
+      "otp_failure": 0.8780140475019532,
+      "privacy_consent_concern": 0.9495581595621241,
+      "rate_too_high": 0.8686147573316274,
+      "session_timeout": 0.7467569955021375,
+      "slow_page": 0.7808115674999113
+    },
+    "early_fusion": {
+      "doc_upload_confusion": 0.9269937469937469,
+      "fee_shown_late": 0.8986552814251724,
+      "form_validation_error": 0.9004541233054114,
+      "ineligible_rejection": 0.8864983600277718,
+      "otp_failure": 0.8698708606851605,
+      "privacy_consent_concern": 0.9464757809478307,
+      "rate_too_high": 0.8779971662324604,
+      "session_timeout": 0.8540602951759825,
+      "slow_page": 0.8565702214126165
+    },
+    "late_fusion": {
+      "doc_upload_confusion": 0.95071592558385,
+      "fee_shown_late": 0.9068946027048137,
+      "form_validation_error": 0.9181592126212186,
+      "ineligible_rejection": 0.9088893167741731,
+      "otp_failure": 0.9381203284732695,
+      "privacy_consent_concern": 0.9584424440807421,
+      "rate_too_high": 0.8888193729766247,
+      "session_timeout": 0.8743066514302298,
+      "slow_page": 0.9024927536231884
+    },
+    "mlp_fusion": {
+      "doc_upload_confusion": 0.939559748427673,
+      "fee_shown_late": 0.886741095125499,
+      "form_validation_error": 0.8727234821127642,
+      "ineligible_rejection": 0.8505426170468187,
+      "otp_failure": 0.8712161738837081,
+      "privacy_consent_concern": 0.9210543318594414,
+      "rate_too_high": 0.8975906778059469,
+      "session_timeout": 0.8121288304518117,
+      "slow_page": 0.8218462373863071
+    }
+  },
+  "mcnemar": [
+    {
+      "split": 0,
+      "fusion": "early_fusion",
+      "vs": "text_only",
+      "fusion_right_only": 27,
+      "single_right_only": 14,
+      "p": 0.05958388801809633
+    },
+    {
+      "split": 0,
+      "fusion": "late_fusion",
+      "vs": "text_only",
+      "fusion_right_only": 20,
+      "single_right_only": 3,
+      "p": 0.00048828125
+    },
+    {
+      "split": 1,
+      "fusion": "early_fusion",
+      "vs": "text_only",
+      "fusion_right_only": 15,
+      "single_right_only": 11,
+      "p": 0.557197093963623
+    },
+    {
+      "split": 1,
+      "fusion": "late_fusion",
+      "vs": "text_only",
+      "fusion_right_only": 12,
+      "single_right_only": 1,
+      "p": 0.00341796875
+    },
+    {
+      "split": 2,
+      "fusion": "early_fusion",
+      "vs": "text_only",
+      "fusion_right_only": 16,
+      "single_right_only": 9,
+      "p": 0.2295229434967041
+    },
+    {
+      "split": 2,
+      "fusion": "late_fusion",
+      "vs": "text_only",
+      "fusion_right_only": 15,
+      "single_right_only": 3,
+      "p": 0.007537841796875
+    },
+    {
+      "split": 3,
+      "fusion": "early_fusion",
+      "vs": "text_only",
+      "fusion_right_only": 19,
+      "single_right_only": 8,
+      "p": 0.052238985896110535
+    },
+    {
+      "split": 3,
+      "fusion": "late_fusion",
+      "vs": "text_only",
+      "fusion_right_only": 16,
+      "single_right_only": 2,
+      "p": 0.001312255859375
+    },
+    {
+      "split": 4,
+      "fusion": "early_fusion",
+      "vs": "text_only",
+      "fusion_right_only": 16,
+      "single_right_only": 15,
+      "p": 1.0
+    },
+    {
+      "split": 4,
+      "fusion": "late_fusion",
+      "vs": "text_only",
+      "fusion_right_only": 16,
+      "single_right_only": 6,
+      "p": 0.052478790283203125
+    }
+  ],
+  "hyperparameters": [
+    {
+      "split": 0,
+      "image_only": 0.003,
+      "text_only": 0.3,
+      "early_fusion": 1.0,
+      "late_fusion": 0.5,
+      "mlp_fusion": "hidden=256, alpha=1e-2, early stopping"
+    },
+    {
+      "split": 1,
+      "image_only": 0.003,
+      "text_only": 0.3,
+      "early_fusion": 1.0,
+      "late_fusion": 0.4,
+      "mlp_fusion": "hidden=256, alpha=1e-2, early stopping"
+    },
+    {
+      "split": 2,
+      "image_only": 0.003,
+      "text_only": 0.003,
+      "early_fusion": 1.0,
+      "late_fusion": 0.30000000000000004,
+      "mlp_fusion": "hidden=256, alpha=1e-2, early stopping"
+    },
+    {
+      "split": 3,
+      "image_only": 0.003,
+      "text_only": 0.1,
+      "early_fusion": 1.0,
+      "late_fusion": 0.5,
+      "mlp_fusion": "hidden=256, alpha=1e-2, early stopping"
+    },
+    {
+      "split": 4,
+      "image_only": 0.003,
+      "text_only": 0.003,
+      "early_fusion": 1.0,
+      "late_fusion": 0.4,
+      "mlp_fusion": "hidden=256, alpha=1e-2, early stopping"
+    }
+  ],
+  "best_single": "text_only",
+  "best_fusion": "late_fusion",
+  "noise_slices": [
+    {
+      "slice": "both cues present",
+      "n": 582,
+      "majority": 0.09621993127147767,
+      "image_only": 0.9828178694158075,
+      "text_only": 0.9742268041237113,
+      "early_fusion": 0.9982817869415808,
+      "late_fusion": 0.9982817869415808,
+      "mlp_fusion": 0.9914089347079038
+    },
+    {
+      "slice": "image cue missing",
+      "n": 303,
+      "majority": 0.11551155115511551,
+      "image_only": 0.3927392739273927,
+      "text_only": 0.9900990099009901,
+      "early_fusion": 0.8679867986798679,
+      "late_fusion": 0.976897689768977,
+      "mlp_fusion": 0.8481848184818482
+    },
+    {
+      "slice": "text cue missing",
+      "n": 131,
+      "majority": 0.1297709923664122,
+      "image_only": 0.9923664122137404,
+      "text_only": 0.5190839694656488,
+      "early_fusion": 0.9923664122137404,
+      "late_fusion": 0.9541984732824428,
+      "mlp_fusion": 0.9694656488549618
+    },
+    {
+      "slice": "both cues missing",
+      "n": 73,
+      "majority": 0.1506849315068493,
+      "image_only": 0.3561643835616438,
+      "text_only": 0.3972602739726027,
+      "early_fusion": 0.3972602739726027,
+      "late_fusion": 0.3972602739726027,
+      "mlp_fusion": 0.3424657534246575
+    },
+    {
+      "slice": "label flipped (annotation noise)",
+      "n": 36,
+      "majority": 0.2777777777777778,
+      "image_only": 0.0,
+      "text_only": 0.08333333333333333,
+      "early_fusion": 0.0,
+      "late_fusion": 0.0,
+      "mlp_fusion": 0.0
+    }
+  ],
+  "cv_line": "Built an open-source synthetic multimodal benchmark (1,500 loan-journey sessions, 9 drop-off reasons) fusing UI screenshots and clickstream text (HOG features + hashed n-grams); late fusion reached 0.92 macro-F1 vs 0.86 text-only and 0.75 image-only (+7% over the best single modality, 5 seeded splits)."
+}

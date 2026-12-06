@@ -1,0 +1,336 @@
+{
+  "tag": "clip_minilm",
+  "encoders": {
+    "backend": "pretrained",
+    "image_encoder": "openai/clip-vit-base-patch32",
+    "text_encoder": "sentence-transformers/all-MiniLM-L6-v2",
+    "image_dim": 512,
+    "text_dim": 768,
+    "n": 1500,
+    "device": "mps",
+    "seconds": 161.2,
+    "data": "data"
+  },
+  "n": 1500,
+  "classes": [
+    "doc_upload_confusion",
+    "fee_shown_late",
+    "form_validation_error",
+    "ineligible_rejection",
+    "otp_failure",
+    "privacy_consent_concern",
+    "rate_too_high",
+    "session_timeout",
+    "slow_page"
+  ],
+  "splits": 5,
+  "summary": {
+    "majority": {
+      "accuracy": {
+        "mean": 0.11466666666666665,
+        "std": 0.001777777777777778
+      },
+      "macro_f1": {
+        "mean": 0.02285967242142541,
+        "std": 0.0003187250996015939
+      }
+    },
+    "image_only": {
+      "accuracy": {
+        "mean": 0.7466666666666667,
+        "std": 0.0184323923140691
+      },
+      "macro_f1": {
+        "mean": 0.7439601253332204,
+        "std": 0.017441457090277213
+      }
+    },
+    "text_only": {
+      "accuracy": {
+        "mean": 0.8782222222222222,
+        "std": 0.015032475133589112
+      },
+      "macro_f1": {
+        "mean": 0.8770928958647843,
+        "std": 0.014429797983202377
+      }
+    },
+    "early_fusion": {
+      "accuracy": {
+        "mean": 0.9102222222222223,
+        "std": 0.013003323411846943
+      },
+      "macro_f1": {
+        "mean": 0.9092191092505546,
+        "std": 0.013345605587039107
+      }
+    },
+    "late_fusion": {
+      "accuracy": {
+        "mean": 0.9146666666666666,
+        "std": 0.016245037228886282
+      },
+      "macro_f1": {
+        "mean": 0.9139014425204965,
+        "std": 0.01638242342689149
+      }
+    },
+    "mlp_fusion": {
+      "accuracy": {
+        "mean": 0.9084444444444445,
+        "std": 0.006651835354264792
+      },
+      "macro_f1": {
+        "mean": 0.9074290140945923,
+        "std": 0.006233581395563047
+      }
+    }
+  },
+  "per_class_f1": {
+    "majority": {
+      "doc_upload_confusion": 0.0,
+      "fee_shown_late": 0.1657370517928287,
+      "form_validation_error": 0.0,
+      "ineligible_rejection": 0.04,
+      "otp_failure": 0.0,
+      "privacy_consent_concern": 0.0,
+      "rate_too_high": 0.0,
+      "session_timeout": 0.0,
+      "slow_page": 0.0
+    },
+    "image_only": {
+      "doc_upload_confusion": 0.7926202140789718,
+      "fee_shown_late": 0.7836348997218563,
+      "form_validation_error": 0.7586188397890525,
+      "ineligible_rejection": 0.7329898172003435,
+      "otp_failure": 0.7782308257779956,
+      "privacy_consent_concern": 0.6916516241686856,
+      "rate_too_high": 0.701263559506363,
+      "session_timeout": 0.7368657799901481,
+      "slow_page": 0.7197655677655678
+    },
+    "text_only": {
+      "doc_upload_confusion": 0.8944167684167684,
+      "fee_shown_late": 0.9131659799425773,
+      "form_validation_error": 0.9162380327482257,
+      "ineligible_rejection": 0.8131079427416831,
+      "otp_failure": 0.9443041216486595,
+      "privacy_consent_concern": 0.9398313639246213,
+      "rate_too_high": 0.8351016548463356,
+      "session_timeout": 0.8093098688750862,
+      "slow_page": 0.828360329639102
+    },
+    "early_fusion": {
+      "doc_upload_confusion": 0.9412418678456416,
+      "fee_shown_late": 0.9123661204523736,
+      "form_validation_error": 0.921914314662035,
+      "ineligible_rejection": 0.8964448362624655,
+      "otp_failure": 0.9458376163237429,
+      "privacy_consent_concern": 0.9397948064010831,
+      "rate_too_high": 0.9004711217820462,
+      "session_timeout": 0.8805423719875547,
+      "slow_page": 0.8443589275380488
+    },
+    "late_fusion": {
+      "doc_upload_confusion": 0.9486645430041655,
+      "fee_shown_late": 0.9265918462208299,
+      "form_validation_error": 0.9168923933209647,
+      "ineligible_rejection": 0.8687482103952693,
+      "otp_failure": 0.9459574325456679,
+      "privacy_consent_concern": 0.9436847008203892,
+      "rate_too_high": 0.8840212159786628,
+      "session_timeout": 0.9055686274509803,
+      "slow_page": 0.8849840129475389
+    },
+    "mlp_fusion": {
+      "doc_upload_confusion": 0.9549781315819053,
+      "fee_shown_late": 0.9194886275748809,
+      "form_validation_error": 0.910923076923077,
+      "ineligible_rejection": 0.8837494178273927,
+      "otp_failure": 0.9370859728506788,
+      "privacy_consent_concern": 0.9330771249398104,
+      "rate_too_high": 0.9002599822537711,
+      "session_timeout": 0.8751806212164268,
+      "slow_page": 0.852118171683389
+    }
+  },
+  "mcnemar": [
+    {
+      "split": 0,
+      "fusion": "early_fusion",
+      "vs": "text_only",
+      "fusion_right_only": 16,
+      "single_right_only": 9,
+      "p": 0.2295229434967041
+    },
+    {
+      "split": 0,
+      "fusion": "late_fusion",
+      "vs": "text_only",
+      "fusion_right_only": 13,
+      "single_right_only": 2,
+      "p": 0.00738525390625
+    },
+    {
+      "split": 1,
+      "fusion": "early_fusion",
+      "vs": "text_only",
+      "fusion_right_only": 13,
+      "single_right_only": 2,
+      "p": 0.00738525390625
+    },
+    {
+      "split": 1,
+      "fusion": "late_fusion",
+      "vs": "text_only",
+      "fusion_right_only": 10,
+      "single_right_only": 0,
+      "p": 0.001953125
+    },
+    {
+      "split": 2,
+      "fusion": "early_fusion",
+      "vs": "text_only",
+      "fusion_right_only": 11,
+      "single_right_only": 6,
+      "p": 0.332305908203125
+    },
+    {
+      "split": 2,
+      "fusion": "late_fusion",
+      "vs": "text_only",
+      "fusion_right_only": 4,
+      "single_right_only": 2,
+      "p": 0.6875
+    },
+    {
+      "split": 3,
+      "fusion": "early_fusion",
+      "vs": "text_only",
+      "fusion_right_only": 13,
+      "single_right_only": 4,
+      "p": 0.049041748046875
+    },
+    {
+      "split": 3,
+      "fusion": "late_fusion",
+      "vs": "text_only",
+      "fusion_right_only": 13,
+      "single_right_only": 0,
+      "p": 0.000244140625
+    },
+    {
+      "split": 4,
+      "fusion": "early_fusion",
+      "vs": "text_only",
+      "fusion_right_only": 13,
+      "single_right_only": 9,
+      "p": 0.5234670639038086
+    },
+    {
+      "split": 4,
+      "fusion": "late_fusion",
+      "vs": "text_only",
+      "fusion_right_only": 9,
+      "single_right_only": 4,
+      "p": 0.266845703125
+    }
+  ],
+  "hyperparameters": [
+    {
+      "split": 0,
+      "image_only": 0.01,
+      "text_only": 0.003,
+      "early_fusion": 0.3,
+      "late_fusion": 0.30000000000000004,
+      "mlp_fusion": "hidden=256, alpha=1e-2, early stopping"
+    },
+    {
+      "split": 1,
+      "image_only": 0.03,
+      "text_only": 0.003,
+      "early_fusion": 1.0,
+      "late_fusion": 0.2,
+      "mlp_fusion": "hidden=256, alpha=1e-2, early stopping"
+    },
+    {
+      "split": 2,
+      "image_only": 0.1,
+      "text_only": 0.01,
+      "early_fusion": 0.3,
+      "late_fusion": 0.30000000000000004,
+      "mlp_fusion": "hidden=256, alpha=1e-2, early stopping"
+    },
+    {
+      "split": 3,
+      "image_only": 0.01,
+      "text_only": 0.003,
+      "early_fusion": 1.0,
+      "late_fusion": 0.30000000000000004,
+      "mlp_fusion": "hidden=256, alpha=1e-2, early stopping"
+    },
+    {
+      "split": 4,
+      "image_only": 0.003,
+      "text_only": 0.01,
+      "early_fusion": 0.3,
+      "late_fusion": 0.5,
+      "mlp_fusion": "hidden=256, alpha=1e-2, early stopping"
+    }
+  ],
+  "best_single": "text_only",
+  "best_fusion": "late_fusion",
+  "noise_slices": [
+    {
+      "slice": "both cues present",
+      "n": 582,
+      "majority": 0.09621993127147767,
+      "image_only": 0.9896907216494846,
+      "text_only": 0.9828178694158075,
+      "early_fusion": 0.9982817869415808,
+      "late_fusion": 0.9965635738831615,
+      "mlp_fusion": 1.0
+    },
+    {
+      "slice": "image cue missing",
+      "n": 303,
+      "majority": 0.11551155115511551,
+      "image_only": 0.37293729372937295,
+      "text_only": 0.966996699669967,
+      "early_fusion": 0.9108910891089109,
+      "late_fusion": 0.9702970297029703,
+      "mlp_fusion": 0.9075907590759076
+    },
+    {
+      "slice": "text cue missing",
+      "n": 131,
+      "majority": 0.1297709923664122,
+      "image_only": 0.9847328244274809,
+      "text_only": 0.648854961832061,
+      "early_fusion": 0.9694656488549618,
+      "late_fusion": 0.9083969465648855,
+      "mlp_fusion": 0.9618320610687023
+    },
+    {
+      "slice": "both cues missing",
+      "n": 73,
+      "majority": 0.1506849315068493,
+      "image_only": 0.3013698630136986,
+      "text_only": 0.4794520547945205,
+      "early_fusion": 0.547945205479452,
+      "late_fusion": 0.4657534246575342,
+      "mlp_fusion": 0.5342465753424658
+    },
+    {
+      "slice": "label flipped (annotation noise)",
+      "n": 36,
+      "majority": 0.2777777777777778,
+      "image_only": 0.0,
+      "text_only": 0.08333333333333333,
+      "early_fusion": 0.0,
+      "late_fusion": 0.05555555555555555,
+      "mlp_fusion": 0.0
+    }
+  ],
+  "cv_line": "Built an open-source synthetic multimodal benchmark (1,500 loan-journey sessions, 9 drop-off reasons) fusing UI screenshots and clickstream text (CLIP ViT-B/32 + MiniLM-L6); late fusion reached 0.91 macro-F1 vs 0.88 text-only and 0.74 image-only (+4% over the best single modality, 5 seeded splits)."
+}

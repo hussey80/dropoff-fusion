@@ -1,0 +1,1 @@
+Built an open-source synthetic multimodal benchmark (1,500 loan-journey sessions, 9 drop-off reasons) fusing UI screenshots and clickstream text (CLIP ViT-B/32 + MiniLM-L6); late fusion reached 0.91 macro-F1 vs 0.88 text-only and 0.74 image-only (+4% over the best single modality, 5 seeded splits).

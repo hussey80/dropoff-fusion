@@ -1,0 +1,1 @@
+Built an open-source synthetic multimodal benchmark (1,500 loan-journey sessions, 9 drop-off reasons) fusing UI screenshots and clickstream text (HOG features + hashed n-grams); late fusion reached 0.92 macro-F1 vs 0.86 text-only and 0.75 image-only (+7% over the best single modality, 5 seeded splits).

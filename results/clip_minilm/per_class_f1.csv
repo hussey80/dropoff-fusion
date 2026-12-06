@@ -1,0 +1,10 @@
+,majority,image_only,text_only,early_fusion,late_fusion,mlp_fusion
+doc_upload_confusion,0.0,0.793,0.894,0.941,0.949,0.955
+fee_shown_late,0.166,0.784,0.913,0.912,0.927,0.919
+form_validation_error,0.0,0.759,0.916,0.922,0.917,0.911
+ineligible_rejection,0.04,0.733,0.813,0.896,0.869,0.884
+otp_failure,0.0,0.778,0.944,0.946,0.946,0.937
+privacy_consent_concern,0.0,0.692,0.94,0.94,0.944,0.933
+rate_too_high,0.0,0.701,0.835,0.9,0.884,0.9
+session_timeout,0.0,0.737,0.809,0.881,0.906,0.875
+slow_page,0.0,0.72,0.828,0.844,0.885,0.852
